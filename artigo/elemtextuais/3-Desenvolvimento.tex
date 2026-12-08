@@ -1,0 +1,210 @@
+\section{Metodologia}
+\label{metodologia}
+\label{sec:metodologia}
+
+A pesquisa é \textbf{aplicada}, por buscar subsídios para um problema concreto de gestão; \textbf{quantitativa}, pois as hipóteses são decididas por medidas de rede contra modelos nulos; \textbf{descritiva e exploratória}, por caracterizar uma estrutura ainda não sistematizada no IMC; e conduzida como \textbf{estudo de caso computacional}: a rede é formalizada de modo genérico, replicável a qualquer instituto, e aplicada ao IMC. A análise é de \textbf{caracterização e diagnóstico relacional} em três níveis, micro (docente), meso (áreas e grupos) e macro (instituto), com detecção de comunidades e simulação do afastamento de docentes. O estudo não avalia mérito nem produtividade individual, não ranqueia docentes, não infere causalidade e não mede as dimensões Ensino, Extensão e Administração. A condução segue as fases da CRISP-NET, adaptação do CRISP-DM \citep{wirth2000crisp} à Ciência de Redes (Figura~\ref{fig:pipeline}), e cada fase é implementada em \emph{notebooks} Python disponíveis no repositório do projeto\footnote{\url{https://github.com/LaraAlves22/Ciencia_de_Redes-Colaboracao-UNIFEI}}.
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\sffamily,
+  fase/.style={draw, rounded corners=3pt, fill=blue!6, text width=2.85cm, minimum height=1.2cm, execute at begin node=\hyphenpenalty 10000\relax, align=center, font=\sffamily\bfseries},
+  prod/.style={draw, dashed, text width=3.3cm, minimum height=1.15cm, execute at begin node=\hyphenpenalty 10000\relax, align=center, font=\sffamily\small},
+  seta/.style={-{Latex[length=2.5mm]}, thick}]
+\foreach \i/\t/\p in {1/{1. Entendimento\\do problema}/{QPs e hipóteses\\(Seç. 1 e 3.1)},
+                      2/{2. Entendimento\\dos dados}/{coorte, fontes e\\qualidade (Seç. 3.2)},
+                      3/{3. Preparação\\dos dados}/{rede e pesos\\M1--M3 (Seç. 3.3)},
+                      4/{4. Modelagem}/{modelo formal, técnicas e\\modelos (Seç. 3.4 e 3.5)},
+                      5/{5. Avaliação}/{testes, afastamento e\\robustez (Seç. 3.4, 3.6 e 4)},
+                      6/{6. Entrega}/{resultados e\\repositório (Seç. 4)}} {
+  \node[fase] (f\i) at ({(\i-1)*3.6},0) {\t};
+  \node[prod] (p\i) at ({(\i-1)*3.6},-1.75) {\p};
+  \draw[dotted] (f\i.south) -- (p\i.north);
+}
+\foreach \i [evaluate=\i as \j using int(\i+1)] in {1,...,5} { \draw[seta] (f\i.east) -- (f\j.west); }
+\draw[seta, gray, very thick] (f5.north) to[bend right=12] node[above, black, font=\sffamily\small] {revisão quando a avaliação invalida uma etapa anterior} (f2.north);
+\foreach \i/\n in {2/{notebooks 01--02}, 3/{notebooks 01--03}, 4/{notebook 03}, 5/{notebook 04}} { \node[font=\sffamily\small] at ($(p\i.south)+(0,-0.3)$) {\n}; }
+\end{tikzpicture}%
+}
+\caption{Fases da CRISP-NET neste estudo, com o produto de cada fase (caixas tracejadas) e os \emph{notebooks} que as implementam.}
+\label{fig:pipeline}
+\end{figure*}
+
+% ---------------------------------------------------------------------
+\subsection{Entendimento do Problema e Planejamento (Fase 1)}
+\label{sec:entendimento}
+
+\textbf{Problema relacional.} A pergunta de gestão, ``quanto cada docente publica?'', é traduzida para ``com quem, de que forma e com que intensidade cada docente coopera?''. Os nós são os 48 docentes efetivos do IMC e seus colaboradores diretos; as arestas são cooperações de pesquisa registradas entre 2020 e 2025, de oito tipos agrupados em publicação (artigo, trabalho completo em evento, livro ou capítulo), formação (orientação, coorientação e banca) e projeto (pesquisa e extensão). As arestas são não direcionadas, ponderadas pela intensidade da cooperação e agregadas no período. Há dois tipos de nó, docentes e colaboradores externos, e os docentes se dividem em duas camadas, Matemática e Computação. A rede tem fronteira de um passo: só entram cooperações docente--docente e docente--externo, pois as cooperações entre externos descrevem a rede de terceiros e criariam cliques artificiais em trabalhos com muitos autores.
+
+\textbf{Objetivos analíticos e saídas.} O trabalho descreve a estrutura de cooperação, identifica docentes em posição de ligação, detecta grupos de colaboração e avalia a vulnerabilidade da rede ao afastamento de docentes, respondendo à QP principal e às QP1--QP3 (Seção~\ref{sec:problema}). As saídas esperadas são uma tabela de métricas por docente, a matriz de cooperação entre áreas e tipos de colaborador, os grupos identificados, a lista de docentes de ligação, a decisão de cada hipótese e o impacto simulado do afastamento de cada docente.
+
+% ---------------------------------------------------------------------
+\subsection{Entendimento dos Dados (Fase 2)}
+\label{fonte_dados}
+
+\textbf{Coleta.} A população veio da página pública do IMC no SIGAA, consultada em 03/11/2026: 48 docentes efetivos (a professora substituta foi excluída), cada um vinculado a um único instituto, o de lotação. A área de cada docente segue, em ordem, o curso de graduação em que atua, a formação declarada no Lattes e, em caso de divergência, a direção do IMC: 18 docentes de Computação e 30 de Matemática. O currículo Lattes é a fonte principal, por ser a única que registra publicações, orientações, bancas e projetos com suas equipes; os 47 currículos disponíveis foram salvos em HTML em 03/11/2026 e processados por um extrator próprio inspirado no \emph{scriptLattes} \citep{menachalco2009scriptlattes}, somando 5.587 registros (2.111 no período). O OpenAlex \citep{priem2022openalex}, aberto e com identificadores de autores e instituições, é a fonte complementar que permite classificar a instituição dos coautores; sua API exige chave gratuita, com cota diária suficiente para esta coorte: em 04/11/2026, cada docente foi identificado pelo ORCID ou, na falta dele, pelo nome restrito a perfis com afiliação UNIFEI, e foram aceitos 54 perfis para 45 docentes, com 483 obras do período. Scopus e Web of Science foram descartadas por exigirem assinatura e restringirem a redistribuição; o Google Acadêmico, por não ter API oficial; e a raspagem automatizada do Lattes, por esbarrar em CAPTCHA e em mudanças de \emph{layout}. As listas de docentes dos sete demais institutos no SIGAA (359 docentes) servem para classificar os colaboradores externos. Os dados são públicos e profissionais e não incluem dados sensíveis; com base no art.~7º, IV, da LGPD \citep{lgpd2018}, os externos são pseudonimizados nos arquivos publicados e, no texto, os docentes são identificados por códigos (D01 a D48), pois a simulação de afastamento não deve expor indivíduos.
+
+\textbf{Descrição.} A rede é armazenada em uma tabela de nós e uma de arestas (Tabela~\ref{tab:dic}). Cada externo recebe uma de cinco categorias: docente de outro instituto da UNIFEI, outro vínculo com a UNIFEI, instituição nacional, instituição estrangeira ou afiliação não identificada, mantida como categoria explícita. A categoria vem, em ordem, da lista de docentes do SIGAA, da afiliação do coautor no OpenAlex e, para orientandos, da instituição do curso informada no registro de orientação (UNIFEI, outra instituição nacional ou estrangeira). Membros de banca e coautores sem correspondência no OpenAlex ficam como não identificados, pois o Lattes não informa sua afiliação.
+
+\begin{table}[!t]
+\centering
+\caption{Dicionário de dados. Faixas observadas no período 2020--2025.}
+\label{tab:dic}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{2.75cm}>{\raggedright\arraybackslash}p{2.75cm}@{}}
+\toprule
+\textbf{Atributo} & \textbf{Descrição} & \textbf{Tipo / faixa} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{nos.csv}} \\
+id, rotulo & Id Lattes do docente; pseudônimo do externo & texto; X00001 a X02065 \\
+tipo\_no, camada & Docente ou externo; área & \{D, X\}; \{Mat., Comp., Externo\} \\
+categoria & Tipo de colaborador & D (docente) ou 5 categorias de externo \\
+instituto, campus & Unidade da UNIFEI & 8 institutos; Itajubá ou Itabira \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{arestas.csv}} \\
+source, target & Nós do par (ao menos um docente) & texto \\
+n\_eventos & Eventos distintos do par & inteiro, 1 a 46 \\
+n\_\textit{t} (8) & Cooperações por tipo, $n_t(i,j)$ & real, 0 a 40 \\
+M1; M2; M3 & Intensidades (Seção~\ref{sec:preparacao}) & $>0$, até 44,25; $(0,1]$, até 0,200; $(0,1]$, até 0,625 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Exploração.} A exploração mede, na rede montada na Seção~\ref{sec:preparacao}, o porte, a distribuição de grau por tipo de nó, os componentes, a densidade e o agrupamento entre docentes e a distribuição de eventos por par, com tabelas e histogramas. Seus resultados estão na Seção~\ref{sec:caracterizacao} e motivaram duas decisões da preparação: distinguir a intensidade da existência do vínculo e reduzir o peso da autoria massiva.
+
+\textbf{Qualidade.} Não há autoenlaces, arestas duplicadas, pesos não positivos nem extremidades órfãs. Os problemas restantes estão na Tabela~\ref{tab:qualidade-detalhe}. O conjunto foi considerado \textbf{adequado com ressalvas}: as arestas entre docentes dependem pouco de casamentos frágeis, mas as medidas sobre externos dependem da categoria não identificada e são reportadas com limites inferior e superior.
+
+\begin{table}[!t]
+\centering
+\caption{Problemas de qualidade e tratamento.}
+\label{tab:qualidade-detalhe}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{3.35cm}@{}}
+\toprule
+\textbf{Problema} & \textbf{Dimensão} & \textbf{Tratamento} \\
+\midrule
+Cobertura das fontes & 1 sem Lattes; 3 sem OpenAlex & Fonte alternativa; sinalizado nas análises individuais \\
+Ingresso no período & 10 docentes & Produção por ano de exposição \\
+Externo não identificado & 1.146 de 2.065 (55,5\%) & Instituição do curso para orientandos; categoria explícita; medidas com limites \\
+Casamento só por chave & 18 das 232 arestas entre docentes (7,8\%) & Conferência nos textos dos registros; variante estrita na sensibilidade \\
+Autoria massiva & 6 eventos ($>$10 autores) & Contagem fracionária; variante sem eles \\
+Dado autodeclarado & Todo o Lattes & 342 eventos confirmados no OpenAlex; 106 acrescentados \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------
+\subsection{Preparação dos Dados (Fase 3)}
+\label{sec:preparacao}
+
+\textbf{Seleção.} A janela é 2020--2025; 2026 fica de fora porque as fontes registram a produção com atraso. Dos 2.111 registros do período, 2.004 são dos tipos do escopo; os demais (especializações, projetos de ensino ou desenvolvimento) foram excluídos, assim como 35 das 37 obras do OpenAlex fora do escopo (\emph{preprints}, dissertações e outros); as outras duas, classificadas no OpenAlex como editoriais, correspondem a artigos declarados no Lattes e seguem o tipo do Lattes.
+
+\textbf{Limpeza e desambiguação.} Os nomes são normalizados e reduzidos a uma chave canônica (sobrenome mais iniciais), combinada a âncoras de contexto \citep{ferreira2012brief}; duas formas só são compatíveis se os prenomes escritos por extenso coincidirem, o que evita, por exemplo, fundir ``Santos, Makson S.'' com ``Mauricio Silva dos Santos''. Um participante é reconhecido como docente pelo link ao Lattes, pelas variantes de ``nome em citações'', pela chave canônica única ou por similaridade de trigramas $\geq0{,}8$ em nomes completos; externos sem identificador só são fundidos dentro do mesmo docente, critério conservador que não afeta as arestas entre docentes. O limiar de 0,8 é comparado a 0,7 e 0,9 na análise de sensibilidade. Cada aresta entre docentes, base das hipóteses, é classificada pela evidência mais forte: evento declarado nos dois currículos (97 das 232), link para o Lattes do colega (5), variante de citação declarada pelo colega (112) ou apenas a chave canônica (18). Estas 18, todas em bancas de TCC da UNIFEI com o colega citado por sobrenome e duas ou mais iniciais, foram conferidas nos textos dos registros, e a lista completa está no repositório. Para os externos, a salvaguarda é uma variante estrita da rede, sem os casamentos só por chave.
+
+\textbf{Integração.} Registros de uma mesma cooperação em currículos diferentes foram agrupados em eventos (publicações por DOI ou título e ano; orientações e bancas por discente, ano e nível; projetos por título e ano). Os 2.004 registros geraram 1.720 eventos; 342 publicações casaram com obras do OpenAlex, que forneceram as afiliações dos coautores, e 106 obras só do OpenAlex foram acrescentadas, totalizando 1.826 eventos.
+
+\textbf{Dados derivados.} Seja $n_t(i,j)$ o número de cooperações do tipo $t$ entre $i$ e $j$ e $n_t(i)=\sum_j n_t(i,j)$; na coautoria, cada trabalho com $a$ autores contribui com $1/(a-1)$ por par, o que reduz o peso da autoria massiva \citep{newman2001}. A intensidade $w_{ij}$ vem de três modelos adaptados dos modelos de similaridade de \citet{porto2025}. No \textbf{M1}, $w_{ij}=\sum_t n_t(i,j)$. No \textbf{M2}, o principal, cada tipo é relativizado pela atividade dos dois envolvidos, cada grupo $g$ (P: publicação; F: formação; J: projeto) é a média de seus $|g|$ tipos e os grupos recebem pesos $\omega_g$ com soma 1:
+\begin{equation}
+w_{ij} = \sum_{g\in\{P,F,J\}} \frac{\omega_g}{|g|} \sum_{t\in g} \frac{2\,n_t(i,j)}{n_t(i)+n_t(j)},
+\label{eq:m2}
+\end{equation}
+em que a razão vale 0 quando $n_t(i)+n_t(j)=0$. Como $n_t(i,j)\leq\min\{n_t(i),n_t(j)\}$, cada razão está em $[0,1]$ e $w_{ij}\in(0,1]$; um par que concentra todas as cooperações de um tipo recebe o máximo desse tipo, e uma banca isolada entre docentes muito ativos em bancas pesa pouco. Os pesos iniciais ($\omega_P=0{,}5$, $\omega_F=0{,}3$, $\omega_J=0{,}2$) refletem a precedência da produção bibliográfica no credenciamento da pós-graduação. No \textbf{M3}, as contagens não nulas de cada tipo $t$ são discretizadas em cinco classes por quantis, entre os pares que cooperam nesse tipo, dando o posto $r_t(i,j)\in\{1,\dots,5\}$, com $r_t(i,j)=0$ quando $n_t(i,j)=0$; $w_{ij}=\frac{1}{8}\sum_t r_t(i,j)/5$ é a média sobre os oito tipos, o que limita a influência de valores extremos e favorece pares que cooperam de várias formas.
+
+\textbf{Formatação.} O grafo final é exportado como lista de nós e de arestas em CSV e num arquivo único \texttt{rede\_imc.graphml}, compatível com NetworkX e Gephi, além de duas variantes para a sensibilidade (estrita e sem autoria massiva). Os \emph{notebooks} rodam no Google Colab; os resultados publicados foram gerados em Linux x86-64 (2 núcleos, 8 GB de RAM) com Python 3.13, NetworkX 3.7, pandas 3.0, SciPy 1.18 e scikit-learn 1.9, versões fixadas em \texttt{requirements.txt}; o código das consultas, as sementes, a rede pseudonimizada e os identificadores Lattes dos docentes ficam no repositório, e o notebook 02 regrava as respostas brutas da API, o que permite refazer a coleta e as análises. O código é distribuído sob a licença MIT e os dados derivados, sob a CC BY 4.0.
+
+% ---------------------------------------------------------------------
+\subsection{Modelagem e Análise da Rede (Fases 4 e 5)}
+\label{sec:analise}
+
+\textbf{Modelo de rede.} Sejam $D=D_M\cup D_C$ os docentes de Matemática e Computação e $X$ os externos. A rede é o grafo simples, não direcionado e ponderado $G=(V,E,w,\ell)$ (Figura~\ref{fig:modelo}), com
+\begin{equation}
+V = D \cup X,\quad E=\Bigl\{\{i,j\}: i\in D,\ \textstyle\sum_{t} n_t(i,j)>0\Bigr\},
+\label{eq:arestas}
+\end{equation}
+em que $i\in D$ impõe a fronteira de um passo, $w$ é dado pelo M1, M2 ou M3 e $\ell$ atribui a camada do docente ou a categoria do externo. A rede bipartida pesquisador--evento foi descartada por tornar incomparáveis tipos como artigo e banca.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.92\columnwidth]{figs/fig_modelo_rede.png}
+\caption{Representação da rede. Círculos: docentes ($D_M$, $D_C$); quadrados: externos, com cor por categoria. Contínua: intracamada; tracejada: intercamada; pontilhada: docente--externo. Arestas entre externos ($\times$) não pertencem a $E$.}
+\label{fig:modelo}
+\end{figure}
+
+\textbf{Técnicas.} As técnicas foram escolhidas pelo que informam à gestão (Tabela~\ref{tab:metricas}). No nível micro, o grau é separado por tipo de vizinho, $k_i^{(c)}=|\{j\in N(i):\ell(j)=c\}|$, e a diversidade de vínculos é o índice de Gini--Simpson
+\begin{equation}
+\delta_i = 1 - \textstyle\sum_{c}\bigl(k_i^{(c)}/k_i\bigr)^{2}.
+\label{eq:diversidade}
+\end{equation}
+Docente de ligação é aquele cujos vínculos conectam grupos, áreas ou unidades. A medida é a intermediação $b_i$ \citep{newman2010}, calculada sem os externos exclusivos (de grau 1), que não conectam ninguém; como $b_i$ ainda cresce com o número de vínculos, ele é comparado a um nulo que preserva o grau de todos os nós e a fronteira de um passo (trocas duplas entre docentes \citep{milo2002network} e troca de externos entre arestas docente--externo). Com $R=1.000$ réplicas, obtêm-se o escore $z_i=(b_i-\bar{b}_i^{\,\text{nulo}})/s_i^{\text{nulo}}$, que mede o excesso de intermediação, e o valor-$p$ empírico $p_i$. Como são 48 testes simultâneos, os $p_i$ são corrigidos pelo procedimento de \citet{benjamini1995controlling}, que controla a taxa de falsas descobertas em 5\%, e é docente de ligação quem tem $b_i>0$ e $p_i$ corrigido $<0{,}05$; com $R=100$, o menor $p_i$ possível (0,0099) não sobreviveria à correção. No nível meso, a fração de arestas entre docentes que ligam as áreas, $\varphi=|E_{MC}|/|E_{DD}|$, e a assortatividade por camada \citep{newman2003} medem a cooperação entre áreas, e os grupos são detectados com Louvain \citep{blondel2008fast} na rede entre docentes ponderada pelo M2 (melhor de 20 execuções). No nível macro, usam-se densidade, componentes, agrupamento \citep{watts1998} e eficiência global \citep{latora2001}, $\mathcal{E}=\tfrac{1}{|D|(|D|-1)}\sum_{i\neq j}1/d_{ij}$, sem pesos nas distâncias. A produção é a contagem de publicações do período, também dividida pelos anos de exposição $e_i=2025-\max(2020,a_i)+1$, sendo $a_i$ o ano de ingresso.
+
+\textbf{Afastamento.}\label{sec:afastamento} O afastamento de um docente (aposentadoria, licença, redistribuição ou óbito) é simulado pela remoção do nó. Na remoção individual, registram-se os docentes desconectados, a perda relativa de eficiência, as cooperações entre áreas perdidas e os externos que ficam sem vínculo com o IMC. A remoção em sequência, com cenários aleatório e dirigidos, e a comparação com a teoria de percolação são definidas na Seção~\ref{sec:robustez-metodo}.
+
+\begin{table*}[!t]
+\centering
+\caption{Técnicas por nível de análise e leitura para a gestão.}
+\label{tab:metricas}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.0cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Nível} & \textbf{Medida} & \textbf{Definição} & \textbf{Leitura para a gestão} \\
+\midrule
+Micro & Grau por tipo de vizinho; força $s_i=\sum_j w_{ij}$ & Colaboradores distintos por área, instituto ou categoria; soma das intensidades & Com quem o docente coopera e com que recorrência \\
+Micro & Diversidade $\delta_i$; institutos distintos & Equação~\ref{eq:diversidade}; institutos da UNIFEI entre os colaboradores & Se a cooperação se concentra num tipo de parceiro \\
+Micro & Intermediação de ligação e escore $z_i$ & Intermediação sem externos exclusivos contra nulo de grau & Docentes que conectam grupos, áreas ou unidades \\
+Meso & Fração entre áreas $\varphi$; assortatividade; matriz de cooperação & Arestas Mat.--Comp. sobre arestas entre docentes; colaboradores por área de origem e destino & Quanto e para onde cada área coopera \\
+Meso & Comunidades, modularidade $Q$, eventos por par & Louvain na rede entre docentes; média de \texttt{n\_eventos} nos grupos & Grupos informais e sua recorrência \\
+Macro & Densidade, componentes, agrupamento, eficiência $\mathcal{E}$; afastamento & Rede entre docentes; remoção individual (Seção~\ref{sec:robustez-metodo} para a sequencial) & Integração do instituto e dependência de poucos docentes \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\textbf{Projeto de experimentos e avaliação estatística.}\label{sec:testes} Cada hipótese é testada contra um modelo nulo que preserva o que não está em teste, com nível de significância de 5\% e sementes fixas (Tabela~\ref{tab:testes}). O valor-$p$ empírico é unilateral, no sentido previsto pela hipótese: $p_{>}=(1+\#\{\text{nulo}\geq\text{obs.}\})/(R+1)$ quando ela prevê valor acima do nulo e $p_{<}=(1+\#\{\text{nulo}\leq\text{obs.}\})/(R+1)$ quando prevê valor abaixo, como na QP1, em que H$_1$ espera menos cooperações entre as áreas do que sob a permutação. Na QP principal, o limiar 0,7 marca o início da faixa de correlação forte \citep{schober2018correlation}: abaixo dele, a produção não ordena os docentes como a intermediação, e a rede acrescenta informação. Por serem testes por permutação e reamostragem, não exigem normalidade. A robustez das conclusões é avaliada repetindo as análises com M1, M2 e M3, com a variante estrita, com os limiares de trigramas de 0,7 e 0,9 e sem autoria massiva, e comparando as partições pela informação mútua normalizada e a força dos docentes pela correlação de Spearman; os pesos do M2 são varridos no simplex em passos de 0,1 (66 combinações). Ao final, os resultados são confrontados com os critérios de sucesso da Seção~\ref{sec:criterios}, retornando-se a fases anteriores quando uma decisão de coleta ou preparação se mostra inadequada.
+
+\textbf{Custo computacional.} Com as réplicas da Tabela~\ref{tab:testes}, o notebook 04 roda em cerca de 9~min no ambiente descrito na Seção~\ref{sec:preparacao}, com pico de 293~MB de memória. Quase todo o tempo (527~s) vai para o nulo da QP2: cada uma das 1.000 réplicas recalcula a intermediação pelo algoritmo de Brandes, de custo $O(nm)$, na rede sem colaboradores exclusivos ($n=513$, $m=1{.}428$). Os demais passos levam segundos: a QP3, 9~s; as métricas por docente, 7~s; a sensibilidade, 5~s; a QP principal, 3~s; e a QP1 e o afastamento individual e sequencial, menos de 1~s cada. O custo do nulo cresce com $R\,n\,m$ e as réplicas são independentes; para reaplicar o modelo a um instituto maior, elas podem ser divididas entre processadores.
+ 
+\begin{table}[!t]
+\centering
+\caption{Projeto dos testes de hipótese.}
+\label{tab:testes}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.9cm}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{2.1cm}@{}}
+\toprule
+\textbf{QP} & \textbf{Estatística} & \textbf{Nulo (réplicas)} & \textbf{Rejeita $H_0$ se} \\
+\midrule
+Principal & $\rho$ de Spearman entre produção e intermediação de ligação & IC 95\% por \emph{bootstrap} (10.000) & limite superior do IC $<0{,}7$ e há docente de ligação com produção $\leq$ mediana \\
+QP1 & Fração entre áreas $\varphi$ & Permutação das camadas entre docentes (10.000) & $p_{<}<0{,}05$ e $\varphi>0$ \\
+QP2 & Gini dos vínculos externos; $p_i$ corrigido & Alocação proporcional à exposição (5.000); nulo de grau (1.000) & $p_{>}<0{,}05$ e há docente de ligação \\
+QP3 & Modularidade $Q$; eventos por par nos grupos & Configuração (200); permutação dos pesos (10.000) & $p_{>}<0{,}05$ nos dois \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------
+\subsection{Modelos de Referência (Fase 4)}
+\label{sec:modelagem}
+\label{sec:modelos-metodo}
+
+Esta seção define como se decide qual modelo de rede reproduz melhor a baseline, e não o que foi encontrado (Seção~\ref{sec:modelos-res}). A baseline é o maior componente da rede completa, sem pesos, com $N=2.010$ nós (44 docentes e 1.966 externos) e $L=2.929$ arestas. O corte no maior componente é necessário porque a distância média e o diâmetro só estão definidos em redes conexas; os 103 nós fora dele pertencem a quatro componentes pequenos. Os modelos recebem os mesmos $N$ e $L$, o que mantém o grau médio $\langle k\rangle=2{,}914$ e permite atribuir diferenças à estrutura, e não ao tamanho (Tabela~\ref{tab:modelos}).
+
+Cada modelo testa um mecanismo. O Erdős--Rényi (ER) liga nós ao acaso e serve de nulo mínimo \citep{erdos1959}. O Watts--Strogatz (WS) combina agrupamento alto com atalhos \citep{watts1998}. O Barabási--Albert (BA) e o Holme--Kim (HK) formam hubs por ligação preferencial, e o HK acrescenta o fechamento de tríades \citep{barabasi1999,holme2002}, plausível porque dois colaboradores de um mesmo docente tendem a cooperar entre si. O LFR gera comunidades com graus heterogêneos e mistura $\mu$ \citep{lancichinetti2008}, coerente com a organização em grupos. O modelo de configuração, obtido por $10L$ trocas duplas de arestas da própria baseline, preserva o grau de cada nó e mede quanto da estrutura a sequência de graus sozinha explica \citep{milo2002network}. Ele não é um gerador independente, e por isso é lido como nulo, não como candidato a mecanismo.
+
+A calibração segue critérios declarados. No WS, o anel tem grau 2, com 919 arestas adicionais a vizinhos de segunda ordem para chegar a $L$, e a religação $p$ varia em $\{0{,}01; 0{,}05; 0{,}1; 0{,}25; 0{,}5; 1\}$. No BA e no HK, cada novo nó traz uma ou duas arestas, misturadas de modo que a soma seja exatamente $L$, e $p\in\{0; 0{,}25; 0{,}5; 0{,}75; 1\}$ no HK. No LFR, $\tau_2$ é estimado por máxima verossimilhança nos tamanhos das 12 comunidades de Louvain da baseline, $\tau_1$ é ajustado para que $L$ fique dentro de $\pm 3\%$ do valor alvo, o grau máximo é 234 e $\mu\in\{0{,}05;0{,}1;0{,}15;0{,}2;0{,}3;0{,}4\}$, com a fração de arestas entre comunidades da baseline ($\hat\mu=0{,}156$) como referência. O valor de $p$ ou $\mu$ de cada modelo é o que minimiza o erro médio (abaixo) em 10 réplicas de sementes 100 a 109, distintas das usadas na comparação final, para que a escolha do parâmetro não favoreça o resultado.
+
+As propriedades comparadas são o comprimento médio de caminho $\langle d\rangle$ e o diâmetro, ambos no maior componente de cada réplica; os coeficientes de agrupamento médio e global; a modularidade $Q$ (Louvain); o grau máximo $k_{\max}$; a assortatividade por grau $r$ \citep{newman2003}; e a fração $S$ do maior componente. A distância entre as distribuições de grau é a estatística de Kolmogorov--Smirnov, $D_{KS}$. O erro de um modelo é a média dos oito erros relativos $|x_{\text{modelo}}-x_{\text{base}}|/|x_{\text{base}}|$, cada um limitado a 1. Antes de ver os resultados, fixou-se que uma propriedade é reproduzida quando o erro relativo é de até 10\% e que o modelo mais aderente é o de menor erro médio. Como a média com pesos iguais é uma escolha, a ordem dos modelos também é verificada sob 10.000 vetores de pesos sorteados de uma Dirichlet simétrica.
+
+O desenho experimental usa 30 réplicas por modelo (sementes 0 a 29), com média e desvio-padrão. Os erros por réplica são comparados com o teste de Mann--Whitney, com correção de Holm e tamanho de efeito $\delta$ de Cliff \citep{cliff1993}. A cauda do grau é ajustada por uma lei de potência discreta de máxima verossimilhança, com $k_{\min}$ escolhido pela distância KS \citep{clauset2009power}, e avaliada por dois testes: a razão de verossimilhança de Vuong contra a log-normal \citep{vuong1989} e o \emph{bootstrap} semiparamétrico com 200 amostras sintéticas. O pressuposto é que modelos simples, estáticos e sem pesos indicam similaridade estrutural, e não o mecanismo gerador. Quando não são atendidos, em particular por não reproduzirem cliques de autoria, a diferença é lida como limite do modelo.
+
+\subsection{Percolação e Robustez (Fases 4 e 5)}
+\label{sec:robustez-metodo}
+
+A robustez é definida a partir do que a rede faz para a gestão. Os nós são os 48 docentes e os 2.065 colaboradores externos, e as arestas são as cooperações ponderadas pelo modelo M2 (Seção~\ref{sec:preparacao}). A unidade de perturbação é o docente, pois o afastamento (aposentadoria, licença, redistribuição ou óbito) é o evento que a gestão enfrenta; os externos não são removidos, e perdem o vínculo com o instituto quando seus docentes saem. Como a rede é multicamada, a perturbação respeita as camadas: só nós de Matemática e Computação são removidos, e o número de vínculos entre as duas áreas é acompanhado em cada passo.
+
+Duas funções devem ser preservadas. A integração interna é medida por $S_D$, a fração dos 48 docentes que está no maior componente da rede entre docentes (inicialmente $41/48=0{,}854$). O alcance externo é a fração dos 2.065 externos que mantêm ao menos um docente como colaborador (inicialmente 1). Declarou-se que a função falha quando $S_D$ cai abaixo de metade do valor inicial ($0{,}427$) ou quando o alcance cai abaixo de $0{,}5$; cenários e limiares foram fixados antes das simulações. São medidos também a eficiência global entre docentes $\mathcal{E}_D$, a fração do peso total retida $W(f)$, para considerar a ponderação, e o número de vínculos entre áreas, que no início é 4. O resumo de cada curva é o índice $R$, média da curva ao longo dos $k=1,\dots,48$ afastamentos \citep{schneider2011}, normalizado entre 0 e 1.
+
+Foram comparados quatro cenários. No primeiro, a remoção é aleatória, e representa afastamentos imprevisíveis, com 1.000 sequências de sementes distintas (o mínimo recomendado é 30) e intervalo de 95\% pelos percentis. Os três seguintes são dirigidos e adaptativos, com a métrica recalculada a cada remoção \citep{holme2002b}: pelo grau na rede entre docentes, que ataca a coesão interna; pela intermediação na rede sem externos exclusivos (a medida do docente de ligação da Seção~\ref{sec:analise}), que ataca as pontes; e pelo número de externos que só cooperam com o docente, que é o pior caso para o alcance externo. Empates são desfeitos pelo maior grau total. Cascatas de falha não são simuladas, porque não há regra de propagação observada nos dados. Conceitualmente, a saída de um docente pode interromper orientações em andamento, mas isso não é medido aqui.
+
+A teoria da percolação é usada como referência. O critério de Molloy--Reed indica que há componente gigante quando $\kappa=\langle k^2\rangle/\langle k\rangle>2$ \citep{molloy1995}, e a fração crítica para remoção aleatória é $f_c=1-1/(\kappa-1)$ \citep{cohen2000}. Ela vale para redes sem correlação de grau e grandes, e é calculada para a rede entre docentes e para a rede completa, com a ressalva de que as duas hipóteses podem não ser atendidas. Para relacionar o resultado ao modelo da AT3, a remoção de $f$ de todos os nós, de 0 a 20\% de $N$, é aplicada à baseline e a 30 réplicas de cada modelo, em ordem aleatória e por grau decrescente, comparando $S/S_0$ \citep{albert2000}. Os dados completos e o código estão no repositório (\texttt{src/robustez.py}).
