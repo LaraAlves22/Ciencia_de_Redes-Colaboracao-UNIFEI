@@ -1,7 +1,7 @@
 {
  "ambiente": {
   "python": "3.13.18",
-  "sistema": "Linux-6.18.44-fc-v378-x86_64-with-glibc2.39",
+  "sistema": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
   "processador": "x86_64",
   "cpus": 2,
   "networkx": "3.7",
@@ -20,11 +20,11 @@
   "densidade_DD": 0.20567375886524822,
   "componentes_DD": 7,
   "docentes_isolados_DD": [
-   "D22",
-   "D44",
-   "D12",
    "D36",
-   "D03"
+   "D03",
+   "D12",
+   "D44",
+   "D22"
   ],
   "maior_componente_DD": 41,
   "agrupamento_medio_DD": 0.6637519785497726,
@@ -108,34 +108,34 @@
  },
  "qp1": {
   "fracao_inter_obs": 0.017241379310344827,
-  "fracao_inter_nulo_media": 0.47908318965517244,
+  "fracao_inter_nulo_media": 0.4790181034482759,
   "fracao_inter_nulo_ic95": [
    0.40086206896551724,
    0.5301724137931034
   ],
   "p_valor": 9.999000099990002e-05,
-  "fracao_inter_ponderada_obs": 0.0009782073234558103,
-  "fracao_inter_ponderada_nulo_media": 0.47873639038010135,
+  "fracao_inter_ponderada_obs": 0.0009782073234558106,
+  "fracao_inter_ponderada_nulo_media": 0.47928488936589675,
   "p_valor_ponderado": 9.999000099990002e-05,
-  "assortatividade_camada": 0.9636932707355244,
+  "assortatividade_camada": 0.9636932707355241,
   "n_arestas_DD": 232,
   "n_arestas_inter": 4,
   "pares_inter": [
    [
-    "D42",
-    "D18"
-   ],
-   [
-    "D18",
-    "D41"
+    "D33",
+    "D30"
    ],
    [
     "D41",
     "D10"
    ],
    [
-    "D30",
-    "D33"
+    "D41",
+    "D18"
+   ],
+   [
+    "D42",
+    "D18"
    ]
   ],
   "decisao": "rejeita H0"
@@ -145,10 +145,11 @@
   "gini_vinculos_externos_obs": 0.48582474226804123,
   "gini_nulo_media": 0.2073253508018328,
   "p_valor_gini": 0.0001999600079984003,
-  "n_docentes_ligacao": 14,
+  "n_docentes_ligacao": 15,
   "docentes_ligacao": [
    "D04",
    "D05",
+   "D10",
    "D13",
    "D15",
    "D16",
@@ -162,18 +163,18 @@
    "D41",
    "D42"
   ],
-  "n_docentes_ligacao_criterio_z2_sem_correcao": 15,
+  "n_docentes_ligacao_criterio_z2_sem_correcao": 16,
   "replicas_nulo_intermediacao": 1000,
   "correcao": "Benjamini-Hochberg",
   "decisao": "rejeita H0"
  },
  "qp3": {
   "modularidade_obs": 0.585229318418899,
-  "modularidade_nulo_media": 0.4357822693299822,
+  "modularidade_nulo_media": 0.4361035787458281,
   "p_valor_modularidade": 0.004975124378109453,
-  "estabilidade_nmi_louvain": 0.9457584170398169,
+  "estabilidade_nmi_louvain": 0.9792790709751106,
   "eventos_medios_intra_obs": 7.2890625,
-  "eventos_medios_intra_nulo": 4.9412890625,
+  "eventos_medios_intra_nulo": 4.94551875,
   "p_valor_recorrencia": 9.999000099990002e-05,
   "nmi_comunidade_camada": 0.5486155931050712,
   "n_comunidades": 7,
@@ -307,7 +308,7 @@
    "docente": "D30",
    "camada": "Matemática",
    "docentes_desconectados": 0,
-   "perda_eficiencia": 0.05815035414306477,
+   "perda_eficiencia": 0.05815035414306497,
    "vinculos_interarea_perdidos": 1,
    "externos_que_perdem_vinculo_com_imc": 7,
    "docentes_outros_institutos_perdidos": 0,
@@ -318,7 +319,7 @@
    "docente": "D33",
    "camada": "Computação",
    "docentes_desconectados": 0,
-   "perda_eficiencia": 0.042161696848477655,
+   "perda_eficiencia": 0.042161696848477696,
    "vinculos_interarea_perdidos": 1,
    "externos_que_perdem_vinculo_com_imc": 32,
    "docentes_outros_institutos_perdidos": 0,
@@ -329,7 +330,7 @@
    "docente": "D20",
    "camada": "Matemática",
    "docentes_desconectados": 0,
-   "perda_eficiencia": 0.0285276636685312,
+   "perda_eficiencia": 0.028527663668529317,
    "vinculos_interarea_perdidos": 0,
    "externos_que_perdem_vinculo_com_imc": 20,
    "docentes_outros_institutos_perdidos": 0,
@@ -340,7 +341,7 @@
    "docente": "D18",
    "camada": "Matemática",
    "docentes_desconectados": 0,
-   "perda_eficiencia": 0.028337774627027898,
+   "perda_eficiencia": 0.028337774627026836,
    "vinculos_interarea_perdidos": 2,
    "externos_que_perdem_vinculo_com_imc": 92,
    "docentes_outros_institutos_perdidos": 4,
@@ -351,7 +352,7 @@
    "docente": "D28",
    "camada": "Matemática",
    "docentes_desconectados": 0,
-   "perda_eficiencia": 0.02089412420009314,
+   "perda_eficiencia": 0.020894124200091933,
    "vinculos_interarea_perdidos": 0,
    "externos_que_perdem_vinculo_com_imc": 45,
    "docentes_outros_institutos_perdidos": 0,
@@ -361,6 +362,6 @@
  "sensibilidade": {
   "nmi_min_entre_variantes": 0.6742678762108887,
   "spearman_min_entre_variantes": 0.7635386639001577,
-  "nmi_pesos_m2_mediana": 0.8082213408686185
+  "nmi_pesos_m2_mediana": 0.7950177179968645
  }
 }
