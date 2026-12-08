@@ -1,0 +1,66 @@
+% Universidade Federal de Itajuba
+% Instituto de Matematica e Computacao
+%
+% Modelo LaTeX para escrita de trabalhos da (Minicurso, Projeto, Relatório)
+% para os cursos de Ciencia da Computacao e Sistemas de Informacao, em formato de artigo.
+% Insira o nome dos integrantes do trabalho no arquivo configuracao.tex
+
+
+% Passe, entre os colchetes, a sigla do curso: cco/sin (letras minusculas)
+\documentclass[imc]{imc}
+
+% Definicao dos dados do autor do trabalho
+% Edite o arquivo 'configuracao.tex'
+\input{configuracao} % Nao altere este comando
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{tabularx}
+\usepackage{placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% Reduz avisos Underfull/Overfull em parágrafos corridos
+\emergencystretch=2em
+
+\usepackage{xcolor}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+
+% Inicio do documento
+\begin{document} % Nao altere este comando
+
+% Gera a capa, folha de rosto, ficha catalografica e folha de aprovacao: obrigatorios no texto.
+\maketitle % Nao altere este comando
+
+% Secoes do texto: para inserir novas secoes, seguir o mesmo modelo abaixo.
+\input{./elemtextuais/1-Introducao}
+\input{./elemtextuais/2-Referencial}
+\input{./elemtextuais/3-Desenvolvimento}
+\input{./elemtextuais/4-Resultados}
+\input{./elemtextuais/5-Conclusoes}
+
+
+% Estilo da bilbliografia
+\footnotesize
+\bibliographystyle{apalike2_ptBR} % Nao altere este comando
+
+% Bibliografia no formato BibTeX:
+% Edite o arquivo 'referencias.bib'
+% (\clearpage removido: a bibliografia segue logo após o texto, sem página vazia)
+\clearpage
+\FloatBarrier
+\bibliography{referencias}
+
+% Apendices/Anexos: 
+% Se muito necessarios, apendices/anexos devem ser inseridos como \section*{}
+% Para inserir estes elementos, seguir o mesmo modelo abaixo.
+%\input{nome-do-arquivo}
+
+% Fim do documento
+\end{document} % Nao altere este comando

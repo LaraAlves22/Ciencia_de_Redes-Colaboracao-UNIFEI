@@ -1,0 +1,103 @@
+% 
+ 
+\section{Introdução}
+\label{sec:introducao}
+ 
+\subsection{Contextualização e Delimitação do Tema}
+\label{sec:contexto}
+ 
+A colaboração científica está entre os principais mecanismos de produção do conhecimento, e a coautoria é sua manifestação mais facilmente mensurável: em 19,9 milhões de artigos de cinco décadas, as equipes passaram a predominar em quase todas as áreas, e seus trabalhos tendem a ser mais citados que os de autores individuais \citep{wuchty2007}. Nas universidades, essa produção integra o trabalho docente, que reúne ensino, pesquisa, extensão e administração, dimensões com indicadores próprios (Seção~\ref{sec:fundamentacao}). Na dimensão Pesquisa, o desempenho costuma ser avaliado por contagens de publicações, citações e orientações \citep{silva2022}, que dizem quanto cada docente produz, mas pouco dizem sobre com quem e de que forma produz; a literatura de avaliação recomenda que esses indicadores apoiem, e não substituam, o julgamento qualitativo \citep{hicks2015leiden}.
+ 
+
+ 
+Este estudo delimita-se à dimensão Pesquisa no Instituto de Matemática e Computação (IMC) da Universidade Federal de Itajubá (UNIFEI), cujos 48 docentes efetivos se dividem entre Matemática e Computação, áreas com tradições de colaboração distintas \citep{newman2004,franceschet2011collaboration}. A unidade de análise é o docente; os nós são os docentes e seus colaboradores diretos, e as arestas, as cooperações em pesquisa de 2020 a 2025 (coautoria, orientação, coorientação, banca e projeto) dentro de cada área, entre as áreas e com o exterior do instituto. O caso é o IMC, mas o modelo é genérico e pode ser reaplicado a outros institutos (Seção~\ref{metodologia}).
+ 
+\subsection{Problema e Lacuna de Pesquisa}
+\label{sec:problema}
+ 
+\paragraph{Problema.} Dimensionar a força de trabalho, credenciar docentes na pós-graduação e formalizar grupos de pesquisa exige saber como os docentes cooperam entre si, entre áreas e com outras unidades. Os indicadores disponíveis descrevem a produção individual, mas não a estrutura que a sustenta: não mostram se os colaboradores de um docente formam grupos coesos, se há vínculos entre Matemática e Computação, quais docentes ligam o instituto a outras unidades nem o quanto um grupo depende de poucas pessoas. Decidir só com contagens pode ignorar grupos emergentes, deixar de reconhecer docentes que ligam grupos e não antecipar o efeito do afastamento de um docente-chave, efeito mensurável: após a morte inesperada de 112 pesquisadores de destaque, seus colaboradores tiveram queda persistente de 5\% a 8\% na produção ajustada por qualidade \citep{azoulay2010superstar}. No IMC, não se sabe se a ausência de vínculos visíveis entre as duas áreas reflete falta de cooperação ou falta de visibilidade sobre ela. O problema é, portanto, a insuficiência de informação relacional para analisar o desempenho dos docentes e dos grupos na dimensão Pesquisa.
+ 
+
+ 
+\paragraph{Lacuna de pesquisa.} Estudos de redes de coautoria mostram que a colaboração varia entre áreas \citep{newman2001,newman2004} e já identificaram grupos em departamentos e universidades \citep{perianes2010,leone2017detecting}, mas, como detalha a Seção~\ref{sec:lacunas}, agregam as unidades, não delimitam a fronteira entre relações internas e externas, usam a coautoria como relação única e raramente traduzem a estrutura em subsídios para as decisões de um instituto.
+ 
+\paragraph{Questões de pesquisa e hipóteses.} A questão principal decompõe-se em três questões específicas, cada uma com hipótese (H) e hipótese nula (H$_0$). H$_1$ a H$_3$ partem da tendência de a colaboração ser mais provável na mesma unidade ou área \citep{leone2017detecting} e são testadas contra modelos nulos que preservam o que não está em teste, como os graus e a fronteira de um passo; H$_P$ é avaliada pela comparação entre a produção de cada docente e suas medidas relacionais.
+ 
+\begin{description}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item[QP principal.] Como se estrutura a rede de cooperação científica dos docentes de Matemática e Computação do IMC, considerando as relações internas a cada área, entre as áreas e com pesquisadores de outras unidades, e de que modo essa estrutura pode complementar os indicadores de produção científica no apoio à gestão acadêmica da pesquisa?
+\item[H$_P$.] A estrutura de cooperação revela padrões --- vínculos entre áreas, grupos conectados e ligações externas --- que não são descritos integralmente pela contagem individual de publicações.
+\item[H$_{P,0}$.] Consideradas as publicações, a estrutura da rede não acrescenta informação relevante, isto é, não evidencia vínculos e posições de ligação que as contagens não identificam.
+\item[QP1.] Como se distribuem as cooperações internas à Computação, internas à Matemática e entre as duas áreas?
+\item[H$_1$.] As cooperações são mais frequentes dentro de cada área do que entre Matemática e Computação, mas há vínculos interáreas identificáveis que conectam docentes ou grupos das duas áreas.
+\item[H$_{1,0}$.] A proporção de cooperações dentro das áreas e entre elas não difere da esperada sob o modelo nulo.
+\item[QP2.] Quais docentes do IMC mantêm cooperação direta com pesquisadores de outros institutos da UNIFEI ou de outras instituições, e quais ocupam posições de ligação entre docentes, áreas ou unidades?
+\item[H$_2$.] Os vínculos internos e externos não se distribuem uniformemente: alguns docentes conectam grupos, áreas ou unidades que, sem eles, teriam menor conexão na rede.
+\item[H$_{2,0}$.] As posições de ligação observadas não se distinguem do esperado sob o modelo nulo; o docente de ligação é definido pela intermediação comparada ao nulo, e não pela produção ou pelo mérito.
+\item[QP3.] Que subconjuntos de docentes com cooperação recorrente e coesão local podem ser identificados, e como sua estrutura se relaciona com indicadores de produção científica?
+\item[H$_3$.] Há subconjuntos de docentes com cooperações recorrentes e maior coesão interna, e identificá-los oferece informação complementar à contagem de publicações para caracterizar grupos de colaboração.
+\item[H$_{3,0}$.] Os agrupamentos observados não têm coesão ou recorrência superior à esperada sob o modelo nulo. A rede aponta agrupamentos para diálogo, sem demonstrar que devam ser formalizados; a medida, o nulo e a regra de decisão de cada hipótese estão na Seção~\ref{sec:metodologia}.
+\end{description}
+ 
+\subsection{Justificativa e Relevância da Pesquisa}
+\label{sec:justificativa}
+ 
+No plano científico, o estudo aplica a análise de redes a um recorte multicamada, com Matemática e Computação como camadas, e multirrelacional, em que cinco tipos de cooperação compõem a intensidade de cada vínculo, com fronteira de um passo para os colaboradores externos; o desenho mostra os elos internos e externos do instituto nos níveis do docente (micro), dos grupos e áreas (meso) e do instituto (macro), e pode ser reaplicado a outras unidades. No plano aplicado, oferece à direção do IMC, às coordenações de pós-graduação e à Pró-Reitoria de Pesquisa e Pós-Graduação informação para as decisões da Seção~\ref{sec:problema}: onde há cooperação entre as áreas e onde ela falta, que grupos informais existem, quais docentes sustentam as conexões do instituto e o efeito de seu afastamento. A rede não decide alocação, credenciamento ou mérito: seus resultados são subsídios a combinar com critérios institucionais e avaliação qualitativa \citep{hicks2015leiden}.
+ 
+
+ 
+\subsection{Objetivo Geral e Objetivos Específicos}
+\label{sec:objetivos}
+ 
+\paragraph{Objetivo geral.} Analisar a estrutura da rede de cooperação científica dos docentes de Matemática e Computação do IMC, nas relações internas a cada área, entre as áreas e com outras unidades e instituições, para caracterizar padrões de colaboração e avaliar como essa informação complementa os indicadores de produção no apoio à gestão da pesquisa.
+ 
+\paragraph{Objetivos específicos científicos.}
+\begin{description}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item[OC1.] Definir e validar a população de docentes, sua área, o período, as fontes e os critérios de identificação de autores e afiliações.
+\item[OC2.] Construir e caracterizar a rede multicamada e multirrelacional, com a intensidade dada por modelos de cooperação adaptados de \citet{porto2025} (QP principal e QP1).
+\item[OC3.] Identificar grupos de colaboração e descrever sua coesão, a recorrência das cooperações e as conexões com a outra área (QP1 e QP3).
+\item[OC4.] Caracterizar os docentes com cooperação externa direta e suas posições de conexão entre grupos, áreas e institutos (QP2).
+\item[OC5.] Comparar a informação relacional com indicadores de produção, identificando o que as contagens isoladas não revelam (QP principal e QP3).
+\item[OC6.] Testar as hipóteses contra modelos nulos, comparar a rede com modelos de referência, simular o afastamento de docentes e avaliar a sensibilidade dos resultados ao modelo de cooperação e à desambiguação (H$_1$ a H$_3$).
+\end{description}
+ 
+\paragraph{Objetivos específicos aplicados.}
+\begin{description}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item[OA1.] Produzir uma representação das cooperações entre Matemática, Computação e outras unidades que apoie a gestão do IMC (QP principal, QP1 e QP2).
+\item[OA2.] Apresentar os grupos identificados como objetos de diálogo institucional, sem presumir que devam ser formalizados (QP3).
+\item[OA3.] Identificar os docentes de ligação e o efeito de seu afastamento, para apoiar planos de continuidade e reduzir a dependência de poucos elos, sem classificação de mérito (QP2).
+\item[OA4.] Explicitar à gestão o que cada evidência permite e não permite concluir (QP principal).
+\end{description}
+ 
+\subsection{Tipo de Análise e Critérios de Sucesso}
+\label{sec:criterios}
+ 
+A análise é descritiva e exploratória, ao caracterizar a rede nos níveis micro, meso e macro e testar as hipóteses contra modelos nulos, e de simulação, ao estimar o efeito do afastamento de docentes. O trabalho será bem-sucedido se atender aos critérios abaixo, retomados na Seção~5.
+ 
+\begin{description}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item[CS1. Rede caracterizada.] População, fontes e desambiguação documentadas, evidência registrada para cada aresta entre docentes e métricas dos três níveis reproduzíveis a partir do repositório (OC1 e OC2).
+\item[CS2. Hipóteses decididas.] H$_P$ e H$_1$ a H$_3$ decididas pela regra fixada antes da análise, com nível de 5\% e correção de Benjamini--Hochberg nos testes por docente (OC5 e OC6).
+\item[CS3. Nós relevantes identificados.] Docentes de ligação apontados por comparação com o modelo nulo, e não pela produção, e efeito do afastamento de cada docente quantificado (OC4 e OA3).
+\item[CS4. Grupos coerentes.] Modularidade acima da esperada sob o modelo de configuração e grupos estáveis entre as variantes da sensibilidade (OC3).
+\item[CS5. Conclusões estáveis.] Decisões mantidas com M1, M2 e M3, com a variante estrita e com outros limiares de desambiguação, ou mudança declarada (OC6).
+\item[CS6. Robustez avaliada.] Perda de coesão sob afastamentos dirigidos comparada à de afastamentos aleatórios, com limiares de falha fixados antes da simulação (OC6 e OA3).
+\item[CS7. Resultados interpretáveis.] Cada produto entregue à gestão informa o que permite e o que não permite concluir, sem classificar mérito (OA4).
+\end{description}
+ 
+\subsection{Contribuições Esperadas}
+\label{sec:contribuicoes}
+ 
+A contribuição científica é caracterizar como Matemática e Computação cooperam num instituto de universidade federal brasileira e como ele se conecta a outras unidades, testando as hipóteses contra modelos nulos em vez de apenas descrever a rede. A metodológica é um modelo formal e genérico de rede multicamada e multirrelacional de cooperação docente, com um protocolo de definição da população, desambiguação de autores e integração de fontes que outros institutos podem seguir. A tecnológica são os notebooks executáveis e a base documentada, com a rede em GraphML e os colaboradores externos pseudonimizados, num repositório público, e um painel interativo na web\footnote{\url{https://dashboard-cr.vercel.app}}, em que é possível explorar a rede, recalcular os grupos com outros pesos de cooperação e simular o afastamento de docentes. A prática é um conjunto de produtos para a gestão do IMC: métricas por docente, matriz de cooperação entre áreas e tipos de colaborador, grupos de colaboração, docentes de ligação, resultado de cada teste e efeito simulado do afastamento de cada docente, cada um com o que permite e não permite concluir.
+ 
+
+ 
+\subsection{Premissas e Limitações do Estudo}
+\label{sec:premissas}
+ 
+O estudo assume que a coautoria e as demais cooperações registradas aproximam a colaboração em pesquisa sem esgotá-la \citep{katz1997research}; que a lotação no SIGAA define o instituto de cada docente e que a área é atribuída por critério documentado; e que o Currículo Lattes, fonte principal por ser a única que reúne todos os tipos de cooperação, complementado pelo OpenAlex \citep{priem2022openalex}, cobre de forma suficiente a cooperação no período.
+ 
+Como limitações, ensino, extensão e administração não são medidos; o Lattes é autodeclarado e não identifica os coautores, o OpenAlex não cobre veículos não indexados, a desambiguação automática pode fundir ou separar autores e mais da metade dos colaboradores externos fica sem instituição identificada; a coorte é a lotação no SIGAA em novembro de 2026, de modo que docentes que deixaram o instituto durante o período ficam fora dela e suas cooperações com os demais, quando registradas, contam como cooperações com externos, e os que ingressaram durante ou depois do período entram com as cooperações anteriores ao ingresso; parte das cooperações de formação decorre de normas, como a composição das bancas de TCC \citep{unifei2024normatcc}, e indica coparticipação mais do que colaboração em pesquisa; a rede é agregada no período e limitada a um passo; com 48 docentes, as correlações entre produção e posição na rede têm intervalos de confiança largos; e a simulação de afastamento é estática, sem a reorganização que se segue a uma saída. Os resultados são descritivos e associativos, não medem mérito e valem para o IMC no período analisado.
+ 
+\subsection{Organização do Trabalho}
+\label{sec:organizacao}
+ 
+A Seção~\ref{sec:referencial} apresenta os fundamentos, o fenômeno, os trabalhos relacionados, os métodos existentes e as lacunas que este estudo ocupa. A Seção~\ref{metodologia} descreve a metodologia pelas fases da CRISP-NET, da coleta e preparação dos dados à análise da rede, aos modelos de referência e à robustez ao afastamento de docentes. A Seção~\ref{sec:resultados} apresenta e discute os resultados na ordem das questões de pesquisa, e a Seção~5 responde a cada questão, declara o estado de cada hipótese e indica limitações e trabalhos futuros.

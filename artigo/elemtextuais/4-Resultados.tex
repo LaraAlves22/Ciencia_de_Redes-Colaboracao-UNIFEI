@@ -1,0 +1,105 @@
+\section{Resultados e Discussão}
+\label{sec:resultados}
+
+\subsection{Caracterização da Rede}
+\label{sec:caracterizacao}
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{loglogaxis}[width=\columnwidth, height=4.6cm, xmin=0.8, xmax=300, ymin=3e-4, ymax=1.5,
+  xlabel={Grau $k$ (colaboradores distintos)}, ylabel={$P(K\geq k)$},
+  tick label style={font=\scriptsize}, label style={font=\scriptsize},
+  legend pos=south west, legend style={draw=none, fill=none, font=\scriptsize}, legend cell align=left]
+\addplot[only marks, mark=*, mark size=1.2pt, color=red!75!black] coordinates {(2,1.0000) (4,0.9792) (5,0.9583) (9,0.9375) (10,0.8958) (11,0.8750) (16,0.8333) (18,0.8125) (21,0.7708) (32,0.7500) (36,0.7292) (37,0.7083) (38,0.6875) (39,0.6667) (47,0.6458) (48,0.6250) (49,0.6042) (51,0.5625) (53,0.5208) (55,0.5000) (56,0.4583) (60,0.4167) (62,0.3958) (66,0.3750) (70,0.3542) (71,0.3333) (87,0.3125) (93,0.2917) (94,0.2708) (106,0.2500) (114,0.2292) (116,0.1875) (135,0.1667) (142,0.1458) (146,0.1250) (156,0.0833) (175,0.0625) (187,0.0417) (234,0.0208)};
+\addlegendentry{Docentes (48)}
+\addplot[only marks, mark=square, mark size=1.4pt, color=blue!70!black] coordinates {(1,1.0000) (2,0.2252) (3,0.0692) (4,0.0218) (5,0.0087) (6,0.0048) (7,0.0039) (15,0.0024) (17,0.0005)};
+\addlegendentry{Externos (2.065)}
+\end{loglogaxis}
+\end{tikzpicture}
+\caption{Distribuição de grau acumulada (CCDF, escala log-log) por tipo de nó: os docentes têm de 2 a 234 colaboradores, e 77,5\% dos externos cooperam com um único docente.}
+\label{fig:grau}
+\end{figure}
+
+A rede final tem 2.113 nós (48 docentes e 2.065 externos) e 3.028 arestas, com grau médio 2,87. O grau dos docentes tem mediana 54 (de 2 a 234), enquanto 77,5\% dos externos cooperam com um único docente e nenhum com mais de 17 (Figura~\ref{fig:grau}): a maior parte das parcerias externas do IMC passa por um só docente e se perderia com a saída dele. O maior componente reúne 2.010 nós (95\%). Entre os docentes, há 232 arestas (densidade 0,21, ou seja, cerca de um em cada cinco pares de docentes cooperou no período), sete componentes, um componente principal de 41 docentes e cinco docentes sem cooperação com colegas do IMC. O agrupamento médio de 0,66 indica que, em média, dois terços dos pares de colegas com quem um docente coopera também cooperam entre si, isto é, a cooperação interna se organiza em grupos fechados. A maioria dos pares (75,9\%) coopera em um único evento, o que justifica distinguir a intensidade da existência do vínculo.
+
+\subsection{Testes das Hipóteses}
+\label{sec:hipoteses-res}
+
+A Tabela~\ref{tab:resultados-testes} resume as decisões, tomadas pelas regras fixadas na Seção~\ref{sec:analise} com o modelo M2.
+
+\begin{table}[!t]
+\centering
+\caption{Resultado dos testes de hipótese (regras na Tabela~\ref{tab:testes}).}
+\label{tab:resultados-testes}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.0cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{0.95cm}>{\raggedright\arraybackslash}p{1.25cm}@{}}
+\toprule
+\textbf{QP} & \textbf{Observado} & \textbf{Nulo} & \textbf{$p$} & \textbf{Decisão} \\
+\midrule
+Principal & $\rho=0{,}605$; IC 95\% $[0{,}374;\,0{,}772]$ & limite superior $<0{,}7$ & --- & não rejeita H$_{P,0}$ \\
+QP1 & $\varphi=4/232=0{,}017$ & $0{,}479$ $[0{,}401;\,0{,}530]$ & $<0{,}001$ & rejeita H$_{1,0}$ \\
+QP2 & Gini $0{,}486$; 15 docentes de ligação & Gini $0{,}207$ & $<0{,}001$ & rejeita H$_{2,0}$ \\
+QP3 & $Q=0{,}585$; 7,3 eventos por par & $Q=0{,}436$; 4,9 eventos & $0{,}005$; $<0{,}001$ & rejeita H$_{3,0}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{QP1: cooperação dentro e entre as áreas.} Só 4 das 232 arestas entre docentes ligam Matemática e Computação ($\varphi=1{,}7\%$), contra 47,9\% esperados com as áreas permutadas ao acaso (IC 95\% de 40,1\% a 53,0\%; $p_{<}<0{,}001$); ponderada pelo M2, a fração cai para 0,1\%, e a assortatividade por camada é $r=0{,}964$. H$_{1,0}$ é rejeitada. A segunda parte de H$_1$, a existência de vínculos entre as áreas, só se sustenta formalmente: os quatro vínculos (D30--D33, D10--D41, D18--D41 e D18--D42) são participações únicas em bancas de TCC, três deles identificados só pela chave canônica e conferidos à mão, e nenhum par de áreas diferentes publicou ou teve projeto em comum no período. Isso responde à dúvida da Seção~\ref{sec:problema}: nas fontes usadas, a ausência de vínculos visíveis entre as áreas reflete falta de cooperação em pesquisa, e não falta de visibilidade.
+
+\textbf{QP2: vínculos externos e posições de ligação.} Os vínculos com externos de instituição identificada concentram-se em poucos docentes: o índice de Gini é 0,486, contra 0,207 quando os mesmos vínculos são distribuídos em proporção aos anos de exposição ($p_{>}<0{,}001$). Quinze docentes, 12 de Matemática e 3 de Computação, têm intermediação acima do nulo de grau após a correção de Benjamini--Hochberg ($z$ de 2,4 a 18,2), e H$_{2,0}$ é rejeitada. Os seis docentes dos vínculos entre áreas estão entre eles; os outros nove ligam grupos dentro da Matemática. O caso mais próximo do limiar é D10 ($p$ corrigido $=0{,}042$), cuja classificação depende das réplicas do nulo.
+
+\textbf{QP3: grupos de colaboração.} O Louvain na rede entre docentes encontra sete grupos com 43 docentes (os outros cinco não cooperam com colegas), de 2 a 11 membros, todos de uma única área. A modularidade $Q=0{,}585$ supera a do modelo de configuração (0,436; $p_{>}=0{,}005$), e os pares dentro dos grupos cooperam em 7,3 eventos em média, contra 4,9 com os pesos permutados ($p_{>}<0{,}001$): H$_{3,0}$ é rejeitada, e a partição é estável entre execuções do Louvain (informação mútua normalizada de 0,98). Os grupos diferem na produção, com mediana de 2 a 18 publicações por docente; o grupo de 11 docentes de Computação, o mais produtivo, é também o mais denso (0,91) e um dos mais recorrentes (9,5 eventos por par). Os grupos são candidatos a diálogo, e não grupos de pesquisa formais.
+
+\textbf{QP principal: rede e produção.} A correlação de Spearman entre as publicações do período e a intermediação de ligação é $\rho=0{,}605$, mas o intervalo de 95\% por \emph{bootstrap} (0,374 a 0,772) inclui valores acima de 0,7. Sete docentes de ligação têm produção igual ou inferior à mediana (9 publicações), mas a primeira condição da regra não é atendida, e H$_{P,0}$ não é rejeitada: com 48 docentes, não é possível afirmar que a produção ordena os docentes de modo diferente da intermediação. As demais correlações indicam onde a rede acrescenta informação: a produção acompanha o número total de colaboradores ($\rho=0{,}753$), mas quase não se relaciona com o número de colegas do IMC ($\rho=0{,}250$; $p=0{,}09$) nem com a diversidade de vínculos ($\rho=0{,}075$). A contagem de publicações diz quanto o docente coopera, e não com quem.
+
+\textbf{Afastamento individual.} Nenhum docente, sozinho, desconecta colegas do componente principal, e a maior perda de eficiência é de 5,8\% (D30), seguida de 4,2\% (D33): a coesão interna não depende de um único docente. A dependência está nos vínculos externos: 1.600 externos (77,5\%) cooperam com um só docente, e o afastamento de D10, D37 ou D18 deixaria 135, 100 e 92 deles sem vínculo com o IMC; D18 e D41 sustentam, cada um, dois dos quatro vínculos entre áreas. A remoção em sequência está na Seção~\ref{sec:robustez-res}.
+
+\textbf{Sensibilidade.} As decisões de QP1, QP2 e da QP principal não usam pesos e, portanto, não mudam entre M1, M2 e M3; só a QP3 depende do modelo. As partições variam mais com o modelo do que com a desambiguação: a informação mútua normalizada em relação ao M2 é 1,0 com trigramas de 0,7 e sem autoria massiva, 0,95 na variante estrita, 0,94 com trigramas de 0,9, 0,78 no M1 e 0,71 no M3, e a força dos docentes mantém correlação de Spearman de ao menos 0,76 entre todas as variantes. Na varredura dos pesos do M2, $Q$ vai de 0,51 a 0,78, com 5 a 9 grupos (informação mútua mediana de 0,80 em relação aos pesos iniciais). Os testes não foram repetidos em cada variante, de modo que a estabilidade das decisões é inferida das partições e da força, e não verificada diretamente.
+
+\subsection{Aderência aos Modelos de Referência}
+\label{sec:modelos-res}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_modelos}
+\caption{Aderência da baseline aos modelos de referência. (a) CCDF do grau em escala log-log, uma réplica por modelo; a configuração se sobrepõe à baseline por construção. (b) Erro relativo médio (\%) de cada propriedade em 30 réplicas, limitado a 100; tons escuros indicam menor erro.}
+\label{fig:modelos}
+\end{figure*}
+
+\input{figs/tab_modelos}
+
+A baseline tem 74,7\% dos nós com grau 1 e $k_{\max}=234$, e 92,3\% das arestas da rede completa ligam um docente a um externo. Seu agrupamento médio é 0,229, a modularidade de Louvain é $0{,}720\pm0{,}001$ (12 comunidades) e a assortatividade por grau é $r=-0{,}622$. O modelo de configuração tem o menor erro médio (0,259), seguido do HK com $p=0{,}25$ (0,360), do BA (0,497), do LFR com $\mu=0{,}2$ (0,512), do WS com $p=0{,}5$ (0,621) e do ER (0,709) (Tabela~\ref{tab:modelos}). O menor erro da configuração contra cada um dos demais é significativo (Mann--Whitney, $p<10^{-9}$ após Holm, $\delta=-1$) e se mantém em 79,9\% dos 10.000 vetores de pesos, contra 20,1\% do HK. Entre os geradores, o HK é o primeiro em 98,4\% dos vetores e tem erro menor que BA, LFR, WS e ER em todas as réplicas ($\delta=-1$). Como a configuração só é superior por preservar o grau, o que ela ganha mostra o quanto o grau explica: $k_{\max}$ e $D_{KS}$ são reproduzidos, e $\langle d\rangle$ (3,129 contra 3,822) e $r$ ($-0{,}466$) ficam a 18\% e 25\% da baseline.
+
+Nenhum gerador reproduz, dentro de 10\%, o comprimento de caminho, o diâmetro, o agrupamento ou a assortatividade (Figura~\ref{fig:modelos}b). Só $Q$ e $S$ são reproduzidos pelos geradores, e $Q$ é pouco informativo, pois o ER já chega a 0,654: em redes esparsas a modularidade é alta mesmo sem comunidades planejadas. As discrepâncias mais marcadas são três. Primeiro, os geradores subestimam os hubs: BA, HK e LFR têm $k_{\max}$ de $95{,}8\pm27{,}2$, $101{,}5\pm20{,}6$ e $138{,}8\pm40{,}8$, e o ER, $10{,}3\pm0{,}8$, contra 234. Segundo, a assortatividade da baseline ($-0{,}622$) tem módulo mais de cinco vezes o do gerador de maior valor absoluto ($-0{,}106$, no LFR), e só a configuração se aproxima ($-0{,}466$). Terceiro, o agrupamento médio é 0,229 na baseline, 0,129 na configuração e 0,107 no HK, e o global é 0,036 contra 0,066 na configuração e 0,029 no HK. O fechamento de tríades do HK aproxima o global (erro de 22\%), mas não o médio (erro de 53\%).
+
+A varredura de parâmetros mostra que as discrepâncias não são de calibração. No WS, elevar $p$ de 0,01 para 1 reduz $\langle d\rangle$ de 70,2 para 8,0 e o agrupamento médio de 0,454 para 0,001, e nenhum $p$ reproduz os dois ao mesmo tempo; o melhor erro (0,621) ocorre em $p=0{,}5$, com $\langle d\rangle=8{,}5$. No HK, passar $p$ de 0 (equivalente ao BA) para 1 eleva o agrupamento de 0,006 para 0,397, mas também o diâmetro de 11,1 para 14,9; o erro mínimo está em $p=0{,}25$. No BA com $m$ fixo, o $L$ resultante (2.009, 4.016 e 6.021 para $m=1,2,3$) não bate com o da baseline, e o agrupamento médio fica em 0,019 ou menos. No LFR, o erro varia pouco (0,507 a 0,546) com $\mu$ entre 0,05 e 0,4. Quanto à distribuição de grau, o ajuste de lei de potência cobre todos os nós ($k_{\min}=1$, $\hat\alpha=2{,}51$, $D=0{,}030$), a razão de Vuong não distingue a lei de potência da log-normal ($R=-0{,}68$, $p=0{,}49$) e nenhuma das 200 amostras sintéticas atinge o $D$ observado (mediana 0,005; $p<0{,}005$). A cauda é longa, mas a hipótese de rede livre de escala é rejeitada pelo \emph{bootstrap}; o limite de 200 amostras impede reportar $p$ menor que 0,005.
+
+A interpretação é que a estrutura da baseline decorre menos de um mecanismo de crescimento e mais do desenho de coleta. Como a fronteira é de um passo e os externos só se ligam a docentes, a rede é a união de redes egocentradas: 44 docentes concentram os hubs e 1.966 externos formam folhas, o que produz a assortatividade fortemente negativa e o grau máximo que nenhum gerador alcança. Atribuir esse padrão à ligação preferencial seria uma leitura excessiva: a configuração, que não tem mecanismo de crescimento, tem erro médio menor que o BA e o HK. Isso apoia o uso, na Seção~\ref{sec:analise}, de nulos que preservam o grau de cada nó e a fronteira de um passo para testar H1 a H3, pois diferenças em intermediação ou modularidade acima do que o grau explica não podem ser atribuídas à heterogeneidade. A comparação vale para a rede agregada e sem pesos do IMC, 2020--2025, e os modelos testados não incluem estruturas núcleo-periferia ou bipartidas, que a assortatividade negativa sugere como próximo passo.
+
+\subsection{Robustez ao Afastamento de Docentes}
+\label{sec:robustez-res}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_robustez_imc}
+\caption{Robustez da rede do IMC. (a) Integração interna $S_D$ e (b) alcance externo em função do percentual de docentes afastados; a faixa cinza é o intervalo de 95\% de 1.000 remoções aleatórias, e a linha pontilhada, o limiar de falha. (c) Fração do maior componente ($S/S_0$) ao remover nós da rede completa por grau, na baseline e nos modelos de referência (30 réplicas), e da baseline em ordem aleatória (pontilhada).}
+\label{fig:robustez}
+\end{figure*}
+
+\input{figs/tab_robustez}
+
+Sob remoção aleatória, a integração interna falha, em mediana, com 23 docentes afastados (48\%; intervalo de 95\% de 10 a 27) e o alcance externo, com 28 (58\%; de 21 a 34), com $R_{S_D}=0{,}442$ e $R_{\text{alcance}}=0{,}536$ (Tabela~\ref{tab:robustez}). Os vínculos entre áreas, que são só quatro, deixam de existir com mediana de 28 afastamentos, mas com dispersão larga (de 10 a 44). Os cenários dirigidos antecipam a falha. Pelo grau entre docentes e pela intermediação, $S_D$ cai abaixo do limiar com 11 afastamentos (23\%), metade da mediana aleatória, e $R_{S_D}$ cai para 0,287 e 0,303, abaixo do intervalo de 95\% do cenário aleatório (0,343 a 0,499). Com 12 afastamentos (25\%), $S_D$ é 0,375 e 0,396, no limite inferior ou abaixo do intervalo de 95\% da remoção aleatória (0,375 a 0,688; mediana 0,646). O alcance externo é mais sensível ao cenário dos externos exclusivos: com 12 afastamentos ele cai para 0,465 (perda de 53,5\%), contra 0,800 na remoção aleatória (perda de 20,0\%), e a falha ocorre com 12 afastamentos, contra 28.
+
+A perda de peso acompanha o alcance: com 12 afastamentos, $W$ retém 0,607 do peso no cenário dos exclusivos e 0,685 no da intermediação, contra 0,733 no aleatório. Os vínculos entre áreas são os mais frágeis e dependem de poucos docentes: três docentes bastam para cobrir os quatro vínculos, e a remoção dirigida pela intermediação elimina os quatro com 10 afastamentos, contra 28 no cenário aleatório. A integração interna é menos sensível ao cenário dos exclusivos (falha com 21 afastamentos), e o contrário ocorre com o alcance externo, de modo que a importância de um docente depende da função considerada. A ordem do afastamento também pesa mais que seu número: 11 afastamentos dirigidos pelo grau ou pela intermediação levam $S_D$ ao limiar de falha que, em ordem aleatória, exige 23.
+
+A teoria de percolação não se aplica bem à rede entre docentes. Com $\langle k\rangle=9{,}67$ e $\langle k^2\rangle=126{,}3$, obtém-se $\kappa=13{,}07$ e $f_c=0{,}917$, mas a falha observada ocorre com 48\% dos docentes e a rede é assortativa por grau ($r=0{,}334$), tem 7 componentes e apenas 48 nós. Na rede completa, $\kappa=60{,}6$ e $f_c=0{,}983$ para remoção aleatória, e a baseline retém 67,3\% do maior componente com 20\% dos nós removidos ao acaso, o que é compatível com esse valor, embora a rede tenha $r=-0{,}610$ e o critério suponha ausência de correlação. A diferença entre os cenários é ampla: por grau, $S/S_0$ cai abaixo de 0,5 com 1\% dos nós removidos (cerca de 20 nós, quase todos docentes), e a configuração tem o mesmo ponto (1,0\%). BA e HK exigem 5,5\% e 4,5\%, o ER, 17,5\%, e o WS, 19,5\% (Figura~\ref{fig:robustez}c). A rede é, portanto, robusta a falhas aleatórias e frágil a ataques, como se espera de graus heterogêneos \citep{albert2000}, e a sequência de graus explica essa fragilidade; os geradores a subestimam por produzirem hubs menores.
+
+Os resultados são compatíveis com H2, segundo a qual alguns docentes conectam grupos que, sem eles, teriam menor conexão, e com o objetivo OA3, mas não substituem os testes da Seção~\ref{sec:analise}. As ameaças à validade são de quatro tipos. A simulação é estática: não considera a reorganização das cooperações após uma saída (validade de constructo e externa). Os limiares de 50\% são convenções, e não critérios institucionais; a ordem dos cenários se mantém em 25\% dos afastamentos (Figura~\ref{fig:robustez}a--b), mas o número exato $k^{*}$ muda com o limiar. A rede entre docentes tem 48 nós e as curvas aleatórias refletem esse tamanho (validade de conclusão). Por fim, 55,5\% dos externos não têm instituição identificada e 77,5\% cooperam com um único docente, de modo que o alcance externo é sensível ao Lattes, que é autodeclarado. Os resultados valem para o IMC no período e descrevem dependência estrutural, não mérito dos docentes afastados.
+
+\medskip
+\noindent\textbf{Fechamento.} A rede do IMC resiste a afastamentos aleatórios e é frágil a afastamentos dirigidos: com 25\% dos docentes afastados, o alcance externo cai 53,5\% no pior cenário dirigido, contra 20,0\% sob remoção aleatória, e a integração interna $S_D$ fica abaixo de 0,427 nos cenários dirigidos por grau e por intermediação, contra mediana de 0,646 sob remoção aleatória.
+\subsection{Entrega e Aplicabilidade}
+\label{sec:entrega}
+
+Os produtos para a gestão estão no repositório e no painel interativo da Seção~\ref{sec:contribuicoes}: a tabela de métricas por docente, a matriz de cooperação, os grupos, os docentes de ligação e o efeito simulado de cada afastamento, com os códigos D01--D48. Os resultados apoiam três ações. A primeira é estimular projetos e publicações entre Matemática e Computação, pois a cooperação entre as áreas se limita hoje a quatro bancas. A segunda é planejar a continuidade dos vínculos externos dos docentes cujo afastamento deixaria mais colaboradores sem contato com o IMC, por exemplo com a transferência de orientações e projetos. A terceira é levar os sete grupos à direção e às coordenações como ponto de partida para diálogo, e não como grupos a formalizar. A atualização pode ser anual: com os currículos Lattes salvos novamente, os \emph{notebooks} refazem a rede, e o notebook 04 refaz as análises em cerca de 9~min. Os resultados devem ser lidos junto com critérios institucionais e com as limitações da Seção~\ref{sec:premissas}.

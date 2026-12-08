@@ -9,14 +9,16 @@ entram os docentes e seus colaboradores diretos, sem as cooperações entre cola
 A condução segue a CRISP-NET. A versão anterior do estudo, sobre a UNIFEI inteira com o OpenAlex, está em
 [`v1_unifei/`](v1_unifei/) (inclui os modelos de referência ER, WS, BA, HK e LFR da Seção 3.5 do artigo).
 
-## Apresentação e painel
+## Artigo, apresentação e painel
 
+- **Artigo:** [`artigo/artigo.pdf`](artigo/artigo.pdf) (código LaTeX em [`artigo/`](artigo/), `main.tex` como arquivo principal)
 - **Slides da apresentação:** [`apresentacao/slides_apresentacao.pdf`](apresentacao/slides_apresentacao.pdf)
 - **Painel interativo:** [dashboard-cr.vercel.app](https://dashboard-cr.vercel.app)
 
 ## Estrutura
 
 ```
+├── artigo/                      # artigo final: PDF e código LaTeX
 ├── apresentacao/                 # slides da apresentação final (PDF)
 ├── notebooks/                    # pipeline completo, executável no Google Colab (ordem 01 → 04)
 │   ├── 01_extrator_lattes.ipynb      # currículos Lattes (HTML) → docentes e cooperações

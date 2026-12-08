@@ -1,0 +1,140 @@
+\section{Referencial Teórico}
+\label{sec:referencial}
+ 
+\subsection{Fundamentos de Ciência de Redes}
+\label{sec:fundamentacao}
+ 
+\paragraph{Desempenho docente e colaboração.} Na carreira de magistério superior federal, a atividade docente reúne ensino, pesquisa, extensão e gestão \citep{brasil2012lei12772}, com as três primeiras indissociáveis \citep{brasil1988constituicao}, e cada dimensão deixa registros próprios: o curso de Ciência da Computação do IMC, por exemplo, publica no SIGAA relatórios anuais que contam a produção de cada docente por tipo \citep{unifei2026documentos}, e as publicações, orientações, bancas e projetos de cada docente ficam no Currículo Lattes. Aqui, desempenho em pesquisa designa a atividade observável nesses registros, e não um juízo de mérito, como recomenda o Manifesto de Leiden: indicadores quantitativos devem apoiar a avaliação por especialistas, considerar as diferenças entre áreas e poder ser verificados pelos avaliados \citep{hicks2015leiden}. Colaboração científica é o trabalho conjunto de pesquisadores para produzir conhecimento novo, e a coautoria é só um indicador parcial dela \citep{katz1997research}; por isso, como \citet{leone2017detecting}, que uniram copublicações e projetos financiados, este estudo considera também orientação, coorientação, banca e projeto. Esses tipos não indicam o mesmo grau de colaboração: a coautoria, a orientação e o projeto resultam de trabalho conjunto, enquanto a banca é uma avaliação pontual, cuja composição pode ser fixada por norma; nos cursos de Computação do IMC, por exemplo, a banca do TCC tem, além do orientador, ao menos dois docentes da área do curso ou de área correlata ao trabalho \citep{unifei2024normatcc}. Por isso, a intensidade de cada vínculo distingue os tipos de cooperação (Seção~\ref{sec:metodos}).
+
+
+ 
+
+ 
+\paragraph{Representação em rede.} Uma rede é um grafo cujos nós representam entidades e cujas arestas representam relações entre elas; pode ser direcionada ou não, ponderada ou não, estática ou temporal e homogênea ou heterogênea quanto aos tipos de nó \citep{newman2010}. A rede de cooperação deste estudo é não direcionada, ponderada, agregada no período e heterogênea: $G=(V,E,w,\ell)$, em que $V$ são os pesquisadores, $E$ os pares que cooperaram, $w: E \to \mathbb{R}_{>0}$ a intensidade de cada vínculo e $\ell$ um rótulo dos nós, como a área ou a instituição. Com mais de um tipo de relação, a rede é multirrelacional; com os nós divididos em camadas, aqui as áreas, distinguem-se arestas intracamada e intercamada \citep{kivela2014multilayer}. Numa rede bipartida, as arestas ligam dois conjuntos distintos, como pesquisadores e trabalhos; projetada sobre os pesquisadores, cada trabalho liga todos os seus autores e forma um clique, de modo que trabalhos com muitos autores inflam o agrupamento \citep{newman2001}. Uma rede egocentrada reúne pesquisadores de referência e seus contatos \citep{newman2010}; com fronteira de um passo, inclui os docentes e seus colaboradores diretos, mas não os colaboradores destes.
+ 
+Computacionalmente, $G$ pode ser guardado numa matriz de adjacência $A$, com $a_{ij}=w_{ij}$ quando $\{i,j\}\in E$ e $a_{ij}=0$ caso contrário, que ocupa memória proporcional a $n^2$, com $n=|V|$, e convém a redes pequenas e densas, ou numa lista de arestas ou de adjacência, proporcional a $n+m$, com $m=|E|$, que convém a redes esparsas como as de coautoria \citep{newman2010}. Um caminho é uma sequência de arestas que liga dois nós, e a distância $d_{ij}$ é o número de arestas do caminho mais curto; um componente conexo é um subgrafo maximal em que todo par de nós está ligado por algum caminho, e o maior deles é o núcleo conectado da rede \citep{newman2010}.
+ 
+
+
+
+ 
+
+ 
+
+ 
+
+
+
+
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+\subsection{Caracterização do Fenômeno em Rede}
+\label{sec:fenomeno}
+ 
+O fenômeno estudado é a cooperação em pesquisa numa unidade acadêmica que reúne mais de uma área, e na rede ele se manifesta primeiro como formação de vínculos e de grupos. Novos vínculos tendem a se formar com quem já tem muitos colaboradores \citep{barabasi2002}, e pertencer ao mesmo departamento ou unidade, compartilhar colaboradores e usar os mesmos serviços de apoio à pesquisa associaram-se a mais colaboração entre comunidades \citep{leone2017detecting}, o que favorece a homofilia e o fechamento de tríades. A teoria dos focos explica parte desse efeito: atividades compartilhadas, como disciplinas, comissões e bancas, aproximam as pessoas e geram vínculos que não decorrem apenas de preferência \citep{feld1981focused}, de modo que, numa unidade acadêmica, parte dos vínculos reflete a organização do trabalho docente, e não a escolha de colaborar em pesquisa. As condições variam entre áreas: na Matemática, os trabalhos têm em média 1,45 autor e cada pesquisador, 3,9 colaboradores \citep{newman2004}; na Computação, há 2,56 autores por trabalho e 6,63 colaboradores por pesquisador \citep{franceschet2011collaboration}. Num instituto com as duas áreas, a mera contagem de vínculos favorece a que colabora mais e mistura vínculos escolhidos com vínculos induzidos pela organização, o que exige modelos nulos que preservem os graus e a distinção entre os tipos de cooperação.
+ 
+O fenômeno se manifesta também como dependência e vulnerabilidade. As redes de coautoria são mundos pequenos, com um componente gigante e distâncias de poucos passos \citep{newman2001}, mas a maioria dos caminhos mais curtos de um pesquisador até os demais passa por um ou dois de seus colaboradores \citep{newman2004}. Essa dependência tem efeito real: a morte inesperada de pesquisadores de destaque reduziu a produção de seus colaboradores \citep{azoulay2010superstar}, e a rede de uma universidade jovem desagregou-se após a remoção de 5\% a 10\% de seus pesquisadores centrais \citep{kuchanskyi2025}. Já a posição na rede associa-se só em parte ao desempenho: o número de coautores e a força dos vínculos associam-se positivamente ao índice g, mas a intermediação não mostrou vantagem clara \citep{abbasi2011identifying,bordons2015relationship}. Permanece em aberto como duas áreas com culturas de colaboração distintas cooperam num mesmo instituto e como essa evidência pode apoiar a gestão sem ser lida como medida de mérito.
+ 
+
+ 
+
+ 
+\subsection{Trabalhos Relacionados}
+\label{sec:relacionados}
+ 
+Foram selecionados trabalhos que atendem a ao menos um destes critérios: analisar redes de colaboração científica em escala institucional; usar bases comparáveis às deste estudo (Lattes ou OpenAlex); relacionar medidas de rede a indicadores de desempenho; ou aplicar modelos de rede à gestão acadêmica. Os estudos de Newman e de Barabási entram por fundarem a caracterização de redes de coautoria. A busca usou o Google Acadêmico e a SBC OpenLib, com termos como \emph{co-authorship network}, \emph{university}, \emph{research performance}, ``rede de coautoria'' e ``Lattes'', e as referências dos trabalhos encontrados. A Tabela~\ref{tab:sintese} resume a unidade, a fonte, os métodos e os modelos de cada trabalho; o texto destaca resultados e limitações.
+ 
+Em escala de área, \citet{newman2001} mostrou, com quatro bases de 1995 a 1999, que as redes de coautoria são mundos pequenos, mas muito diferentes entre áreas (de 3,6 colaboradores por autor na computação a 173 na física de altas energias), e tratou homônimos com limites superior e inferior para o número de autores; \citet{newman2004} estendeu a análise à matemática, a área com menos autores por trabalho. \citet{barabasi2002} explicaram a evolução das redes da matemática e da neurociência por ligação preferencial e mostraram que medidas em janelas de dados incompletas enganam. No Brasil, \citet{menachalco2014brazilian} caracterizaram as coautorias de 1.131.912 currículos Lattes, reconhecendo o mesmo trabalho em currículos diferentes pela similaridade dos títulos \citep{menachalco2012caracterizando}. Nenhum deles trata uma unidade organizacional.
+ 
+
+ 
+
+ 
+Em escala institucional, \citet{perianes2010} detectaram grupos em nove departamentos da Universidade Carlos III de Madri por análise fatorial da matriz de coautoria e os validaram com os próprios departamentos, mas usaram só a coautoria interna. \citet{leone2017detecting} uniram copublicações e projetos financiados da Universidade da Flórida (2013--2015), acompanharam as comunidades de Louvain ao longo dos anos e explicaram a colaboração entre elas por modelos ERGM, com resultados associativos e caso único. \citet{amran2026} acompanharam as centralidades de 42 pesquisadores de um departamento de matemática e estatística, também só com a coautoria interna, o que pode deixar isolados os que colaboram fora dele.
+ 
+
+ 
+Entre os que relacionam rede e desempenho, \citet{silva2022} associaram 42 medidas das redes de programas de pós-graduação em Computação ao conceito CAPES, com o tamanho da rede como fator mais associado, e \citet{abbasi2011identifying} e \citet{bordons2015relationship} ajustaram regressões de Poisson do índice g sobre medidas de rede; \citet{abbasi2011identifying} apontam como limitações o uso só da coautoria, a ausência de papéis como orientador e orientando e o peso igual para todo tipo de publicação. \citet{kuchanskyi2025} mediram, com o OpenAlex, a resiliência das redes de quatro universidades jovens contra redes aleatórias e recomendaram diversificar a colaboração, depois de corrigir à mão erros de afiliação. Por fim, \citet{porto2025} construíram redes de candidatos a auxílio estudantil de uma universidade federal com três modelos de similaridade, e o multirrelacional produziu as comunidades mais modulares (até $Q=0{,}497$, contra no máximo $Q=0{,}255$ da contagem direta).
+ 
+
+ 
+
+ 
+
+ 
+\subsection{Métodos Existentes}
+\label{sec:metodos}
+
+Os métodos da literatura são organizados a seguir pelo objetivo analítico. A definição operacional dos que são usados neste estudo e sua leitura para a gestão estão na Seção~\ref{metodologia}.
+
+\paragraph{Análise estrutural.} Descreve a rede pelo grau $k_i$, número de colaboradores distintos, e por sua distribuição; pela força $s_i=\sum_j w_{ij}$, volume de cooperações; pela densidade, fração dos pares possíveis que cooperaram, comparável só entre redes de tamanho semelhante; e pela distância média e pelo diâmetro \citep{newman2010}. O coeficiente de agrupamento local é a fração dos colaboradores de um pesquisador que também colaboram entre si \citep{watts1998}; sua média é o agrupamento médio, e o agrupamento global é a fração dos trios conectados que formam triângulos \citep{newman2010}. A eficiência global, média dos inversos das distâncias entre todos os pares, continua definida em redes desconexas, ao contrário da distância média \citep{latora2001}. A diversidade dos colaboradores de um nó é o índice de Gini--Simpson, a probabilidade de dois colaboradores sorteados pertencerem a categorias diferentes \citep{simpson1949}. A assortatividade mede a preferência por ligar nós semelhantes; para um atributo discreto, como a área \citep{newman2003},
+\begin{equation}
+r = \frac{\sum_a e_{aa} - \sum_a q_a^2}{1 - \sum_a q_a^2},
+\label{eq:assortatividade}
+\end{equation}
+em que $e_{aa}$ é a fração das arestas entre nós da categoria $a$ e $q_a$ a fração das extremidades de arestas nela: com $r=0$, a cooperação é indiferente à área; com $r=1$, ocorre só dentro dela; e $r<0$ indica preferência por cooperar entre áreas. Para o grau, $r$ é a correlação de Pearson entre os graus das extremidades das arestas \citep{newman2003}.
+
+\paragraph{Centralidade.} Grau, proximidade e autovetor ordenam os nós pelo volume ou pelo alcance de suas conexões \citep{newman2010}. A intermediação soma, sobre os pares de outros nós, a fração dos caminhos mais curtos entre eles que passa pelo nó \citep{freeman1977} e é a medida adequada para pontes: laços que unem círculos distintos trazem informação nova \citep{granovetter1973}, e quem conecta grupos sem contato entre si tende a ter ideias mais bem avaliadas \citep{burt2004}. Como cresce com o número de vínculos, ela só aponta um docente de ligação quando comparada a um modelo nulo. Um ponto de articulação é o nó cuja remoção aumenta o número de componentes \citep{hopcroft1973algorithm}: o docente cuja saída desconecta colegas do restante da rede.
+
+\paragraph{Detecção de comunidades.} Comunidades são conjuntos de nós com mais conexões internas que externas, detectadas por métodos como Girvan--Newman, Infomap, propagação de rótulos e Louvain \citep{fortunato2010}. A modularidade $Q$ compara a fração de arestas internas às comunidades com a esperada numa rede aleatória com os mesmos graus, e redes com comunidades marcadas costumam ter $Q$ entre 0,3 e 0,7 \citep{newman2004finding}. O Louvain otimiza $Q$ com pesos e escala para redes grandes \citep{blondel2008fast}, mas, como heurística, pode devolver partições diferentes conforme a execução ou os pesos; por isso, as comunidades são tratadas como candidatas a grupos informais, e sua estabilidade é medida pela informação mútua normalizada entre partições, que vale 1 quando elas coincidem e se aproxima de 0 quando são independentes \citep{danon2005comparing}.
+
+\paragraph{Modelos de referência.} Para separar estrutura de acaso, a estatística observada é comparada com sua distribuição em réplicas de um modelo nulo que aleatoriza só o que está em teste: permutar os atributos mantém a rede e testa se a área explica onde estão as ligações; trocas duplas de arestas, versão do modelo de configuração, mantêm o grau de cada nó \citep{milo2002network,newman2010}; e permutar os pesos mantém a topologia. Modelos geradores associam propriedades globais a mecanismos: o Erdős--Rényi liga nós ao acaso \citep{erdos1959}; o Watts--Strogatz combina agrupamento alto e caminhos curtos \citep{watts1998}; o Barabási--Albert forma hubs por ligação preferencial \citep{barabasi1999}; o Holme--Kim acrescenta o fechamento de tríades \citep{holme2002}; e o benchmark LFR gera comunidades com graus e tamanhos heterogêneos e mistura $\mu$, a fração das ligações de cada nó que sai de sua comunidade \citep{lancichinetti2008}. Simples, não ponderados e estáticos, esses modelos indicam que mecanismo aproxima as propriedades observadas, sem provar que ele as gerou.
+
+\paragraph{Robustez e percolação.} A robustez é a capacidade de manter o núcleo conectado quando nós saem, medida pela fração $S(f)$ do maior componente após remover uma fração $f$ dos nós. Redes de grau heterogêneo resistem à remoção aleatória e se fragmentam quando saem os nós de maior grau \citep{albert2000}; recalcular a métrica a cada remoção torna o ataque mais danoso \citep{holme2002b}, e a média da curva $S(f)$ resume a robustez num índice \citep{schneider2011}. A teoria da percolação dá a referência analítica: há componente gigante quando $\langle k^2\rangle/\langle k\rangle>2$ \citep{molloy1995}, e dessa razão decorre a fração crítica de remoção aleatória \citep{cohen2000}.
+
+\paragraph{Intensidade dos vínculos.} Quando há vários tipos de relação, o peso pode combiná-los. \citet{porto2025} propuseram três modelos de similaridade: contagem direta, com o mesmo peso para todos os atributos; multirrelacional, que agrupa os atributos em relações com pesos distintos e normaliza cada contribuição pelo total de correspondências do indivíduo; e medida ordinal, baseada em atributos convertidos em postos. Aqui, os atributos de um par são suas contagens de cooperação por tipo, e os três modelos originam os modelos de cooperação M1, M2 e M3 (Seção~\ref{sec:preparacao}), dos quais o M2 é o principal.
+
+\paragraph{Predição e aprendizado.} Previsão de ligações, classificação de nós e representações aprendidas por caminhadas aleatórias ou por redes neurais em grafos servem para prever ou classificar. Como este estudo caracteriza e testa uma estrutura observada, e não prevê vínculos, esses métodos não são usados.
+ 
+\subsection{Síntese dos Trabalhos}
+\label{sec:sintese}
+ 
+\begin{table*}[t]
+\centering
+\caption{Síntese comparativa dos trabalhos relacionados: unidade de análise, relações e métodos, uso de modelos de referência e de robustez e diferença em relação a este trabalho.}
+\label{tab:sintese}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.9cm}@{}}
+\toprule
+\textbf{Estudo} & \textbf{Unidade, fonte e período} & \textbf{Relações e métodos} & \textbf{Modelos e robustez} & \textbf{Diferença frente a este trabalho} \\
+\midrule
+\citet{newman2001,newman2004} & Áreas inteiras; MEDLINE, arXiv, SPIRES, NCSTRL (1995--1999) e matemática & Coautoria; componentes, distâncias, agrupamento, número de colaboradores & Não; não & Escala de área, sem unidade organizacional nem fronteira \\
+\citet{barabasi2002} & Matemática e neurociência; periódicos (1991--1998) & Coautoria; evolução anual; modelo de ligação preferencial & Modelo gerador; não & Dinâmica de áreas, não estrutura institucional \\
+\citet{menachalco2014brazilian} & Brasil, oito grandes áreas; Lattes (1990--2010) & Coautoria identificada por similaridade de títulos; medidas topológicas & Não; não & Indivíduos e áreas, sem instituições \\
+\citet{perianes2010} & Nove departamentos de uma universidade (Madri) & Coautoria; análise fatorial; validação com os departamentos & Não; não & Só o departamento e a coautoria interna; sem modelo nulo \\
+\citet{leone2017detecting} & Universidade da Flórida (2013--2015) & Copublicação e projetos; Louvain; comunidades longitudinais; ERGM & ERGM (inferência); não & Universidade inteira, contexto biomédico; sem fronteira de um passo \\
+\citet{silva2022} & 62 programas de pós em Computação; Lattes e Sucupira (2007--2016) & Coautoria; 42 medidas; classificadores; relação com o conceito CAPES & Não; remoção aleatória & Programas, não institutos; só publicações \\
+\citet{abbasi2011identifying} & Cinco escolas dos EUA, sistemas de informação (2001--2005) & Coautoria; centralidades; regressão de Poisson do índice g & Não; não & Explica desempenho; sem papéis nem tipos de cooperação \\
+\citet{bordons2015relationship} & Espanha, três áreas (2006--2008) & Coautoria; centralidades; regressão de Poisson do índice g & Não; não & Explica desempenho por área, não por unidade \\
+\citet{kuchanskyi2025} & Quatro universidades jovens; OpenAlex (2018--2025) & Coautoria ponderada; agrupamento, assortatividade, modularidade & Rede aleatória; remoção aleatória e dirigida & Universidade inteira; relação única \\
+\citet{amran2026} & Um departamento, 42 pesquisadores; Scopus e Google Acadêmico (2020--2023) & Coautoria interna; grau, proximidade, intermediação, autovetor & Não; não & Ignora colaboradores externos; sem modelo nulo \\
+\citet{porto2025} & Candidatos a auxílio estudantil de uma universidade federal (três anos) & Similaridade de atributos em três modelos; Fast Greedy, Multilevel, Walktrap & Não; não & Gestão acadêmica, mas não colaboração científica \\
+\midrule
+Este trabalho & Docentes do IMC e colaboradores diretos; Lattes e OpenAlex (2020--2025) & Coautoria, orientação, coorientação, banca e projeto; rede multicamada e multirrelacional (M1 a M3) & Nulos por permutação e por trocas de arestas; ER, WS, BA, HK e LFR; afastamento e percolação & --- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+ 
+A Tabela~\ref{tab:sintese} compara os trabalhos. Os de escala ampla revelam padrões por área, mas não a estrutura interna das unidades; os institucionais restringem a rede à coautoria interna ou abrangem a universidade inteira, sem fronteira explícita para os colaboradores externos diretos; e os que relacionam rede e desempenho buscam explicar o desempenho individual ou o conceito de programas, e não apoiar decisões de uma unidade. Quanto aos métodos, só \citet{leone2017detecting} combinam dois tipos de vínculo entre pesquisadores, e \citet{porto2025} mostram, noutro contexto, que ponderar relações distintas produz comunidades mais modulares; a intermediação, usada isoladamente, não se associou ao desempenho \citep{abbasi2011identifying,bordons2015relationship}; e apenas \citet{kuchanskyi2025} comparam a robustez observada com a de redes aleatórias de referência.
+ 
+\subsection{Lacunas, Oportunidades e Posicionamento}
+\label{sec:lacunas}
+ 
+A primeira lacuna é de unidade e de fronteira: os estudos agregam áreas, o país ou a universidade inteira \citep{newman2004,menachalco2014brazilian,kuchanskyi2025} ou se restringem à coautoria interna da unidade \citep{perianes2010,amran2026}, e nenhum dos selecionados inclui os colaboradores externos diretos dos docentes sem incluir os colaboradores destes. O risco da agregação apareceu na versão anterior deste estudo, feita sobre a UNIFEI inteira com o OpenAlex: 2.780 dos 3.938 autores (70,6\%) ficaram sem instituto identificado pela afiliação. A segunda é de contexto e de representação: as diferenças de colaboração entre áreas estão documentadas em escala de área \citep{newman2004,franceschet2011collaboration,bordons2015relationship}, mas nenhum dos trabalhos selecionados analisa como duas áreas cooperam num mesmo instituto, e quase todos usam a coautoria como relação única, limitação registrada por \citet{abbasi2011identifying}.
+ 
+A terceira lacuna é de uso. Os estudos que relacionam rede e desempenho procuram explicar o índice g ou o conceito de programas \citep{abbasi2011identifying,bordons2015relationship,silva2022}, e, entre os selecionados, a avaliação de resiliência que chega a recomendações explícitas trata a universidade inteira \citep{kuchanskyi2025}. Falta traduzir a estrutura de cooperação em subsídios para as decisões de uma unidade, como grupos, docentes de ligação e efeito do afastamento de docentes, dizendo o que cada evidência permite e não permite concluir \citep{hicks2015leiden}.
+ 
+
+ 
+Este trabalho ocupa a interseção dessas lacunas com um modelo formal de rede de cooperação docente, em que cada lacuna corresponde a uma escolha de desenho. Para a primeira, a rede é centrada nos docentes de uma unidade e tem fronteira de um passo, que inclui os colaboradores externos diretos sem trazer a rede de terceiros. Para a segunda, as duas áreas do instituto formam camadas, o que torna observável a cooperação entre elas, e a intensidade de cada vínculo combina coautoria, orientação, coorientação, banca e projeto pelos modelos de cooperação adaptados de \citet{porto2025}. Para a terceira, as hipóteses sobre a estrutura são testadas contra modelos nulos e o afastamento de docentes é simulado, de modo que grupos, docentes de ligação e efeitos de afastamento cheguem à gestão com o que cada evidência permite e não permite concluir. A Seção~\ref{sec:metodologia} detalha esse modelo e sua aplicação ao IMC.
